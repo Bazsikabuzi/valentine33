@@ -97,8 +97,15 @@ const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
 const music = document.getElementById("bgMusic");
 
-// Zene elindítása az első kattintásra
-document.addEventListener("click", () => music.play(), { once: true });
+// Zene automatikus indítása betöltéskor
+window.addEventListener("load", () => {
+    music.volume = 0.7;      // halkabb indulás (opcionális)
+    music.play().catch(() => {
+        // ha a böngésző tiltja az autoplay-t,
+        // akkor az első egérmozgás elindítja
+        document.addEventListener("mousemove", () => music.play(), { once:true });
+    });
+});
 
 let noX = window.innerWidth * 0.6;
 let noY = window.innerHeight * 0.5;
@@ -143,10 +150,18 @@ document.addEventListener("mousemove", e => {
 });
 
 
-// YES gomb kattintás → végső üzenet
 yesBtn.addEventListener("click", () => {
-    document.querySelector("h1").innerHTML = "YAAAAAY 💖💖💖<br>I LOVE YOU ❤️";
+
+    // gombok eltüntetése
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    // romantikus üzenet
+    document.querySelector("h1").innerHTML =
+        "YAAAAAY 💖💖💖<br><br>" +
+        "I can't wait to spend Valentine's Day with you ❤️";
 });
+
 
 // Lebegő szívecskék
 function createHeart(){
